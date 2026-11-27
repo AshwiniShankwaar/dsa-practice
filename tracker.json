@@ -805,5 +805,92 @@
                 "timestamp": "2026-09-16 14:32:09"
             }
         ]
+    },
+    "26": {
+        "question_id": "26",
+        "question_name": "Remove Duplicates from Sorted Array",
+        "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array",
+        "type": "Array, Two Pointers",
+        "slug": "remove-duplicates-from-sorted-array",
+        "dir": "remove_duplicates_from_sorted_array",
+        "description": "Given an integer array `nums` sorted in **non-decreasing order**, remove the duplicates [**in-place**](https://en.wikipedia.org/wiki/In-place_algorithm) such that each unique element appears only **once**. The **relative order** of the elements should be kept the **same**.\n\nConsider the number of *unique elements* in\u00a0`nums` to be `k\u200b\u200b\u200b\u200b\u200b\u200b\u200b`\u200b\u200b\u200b\u200b\u200b\u200b\u200b. After removing duplicates, return the number of unique elements\u00a0`k`.\n\nThe first\u00a0`k`\u00a0elements of\u00a0`nums`\u00a0should contain the unique numbers in **sorted order**. The remaining elements beyond index\u00a0`k - 1`\u00a0can be ignored.\n\n**Custom Judge:**\n\nThe judge will test your solution with the following code:\n\n```\nint[] nums = [...]; // Input array\nint[] expectedNums = [...]; // The expected answer with correct length\n\nint k = removeDuplicates(nums); // Calls your implementation\n\nassert k == expectedNums.length;\nfor (int i = 0; i < k; i++) {\n    assert nums[i] == expectedNums[i];\n}\n```\n\nIf all assertions pass, then your solution will be **accepted**.\n\n**Example 1:**\n\n```\nInput: nums = [1,1,2]\nOutput: 2, nums = [1,2,_]\nExplanation: Your function should return k = 2, with the first two elements of nums being 1 and 2 respectively.\nIt does not matter what you leave beyond the returned k (hence they are underscores).\n```\n\n**Example 2:**\n\n```\nInput: nums = [0,0,1,1,1,2,2,3,3,4]\nOutput: 5, nums = [0,1,2,3,4,_,_,_,_,_]\nExplanation: Your function should return k = 5, with the first five elements of nums being 0, 1, 2, 3, and 4 respectively.\nIt does not matter what you leave beyond the returned k (hence they are underscores).\n```\n\n**Constraints:**\n\n- `1 <= nums.length <= 3 * 104`\n- `-100 <= nums[i] <= 100`\n- `nums` is sorted in **non-decreasing** order.",
+        "examples": "### Example 1\n\n```text\n[1,1,2]\n```\n\n### Example 2\n\n```text\n[0,0,1,1,1,2,2,3,3,4]\n```\n",
+        "hints": "## Hints\n\n1. In this problem, the key point to focus on is the input array being sorted. As far as duplicate elements are concerned, what is their positioning in the array when the given array is sorted? Look at the image below for the answer. If we know the position of one of the elements, do we also know the positioning of all the duplicate elements?\r\n\r\n<br>\r\n<img src=\"https://assets.leetcode.com/uploads/2019/10/20/hint_rem_dup.png\" width=\"500\"/>\n2. We need to modify the array in-place and the size of the final array would potentially be smaller than the size of the input array. So, we ought to use a two-pointer approach here. One, that would keep track of the current element in the original array and another one for just the unique elements.\n3. Essentially, once an element is encountered, you simply need to <b>bypass</b> its duplicates and move on to the next unique element.",
+        "screenshot": null,
+        "attempts": [
+            {
+                "attempt_id": "40de3111-038c-43b8-8b1a-2da01956c9cb",
+                "time_taken": 0.0,
+                "test": {
+                    "pass": 0,
+                    "fail": 0,
+                    "error": 0
+                },
+                "failed_cases": [],
+                "outcome": "Pass",
+                "evaluation": null,
+                "timestamp": "2026-09-16 15:01:23"
+            },
+            {
+                "attempt_id": "fcef92ac-e089-44de-853a-3b42edd522aa",
+                "time_taken": 0.0042,
+                "test": {
+                    "pass": 0,
+                    "fail": 20,
+                    "error": 0
+                },
+                "failed_cases": [
+                    "t1",
+                    "t2",
+                    "t3",
+                    "t4",
+                    "t5",
+                    "t6",
+                    "t7",
+                    "t8",
+                    "t9",
+                    "t10",
+                    "t11",
+                    "t12",
+                    "t13",
+                    "t14",
+                    "t15",
+                    "t16",
+                    "t17",
+                    "t18",
+                    "t19",
+                    "t20"
+                ],
+                "outcome": "Fail",
+                "evaluation": null,
+                "timestamp": "2026-09-16 15:06:27"
+            },
+            {
+                "attempt_id": "90b81820-956c-483e-87f0-996f90189c64",
+                "time_taken": 0.0014,
+                "test": {
+                    "pass": 20,
+                    "fail": 0,
+                    "error": 0
+                },
+                "failed_cases": [],
+                "outcome": "Pass",
+                "evaluation": null,
+                "timestamp": "2026-09-18 17:23:43"
+            },
+            {
+                "attempt_id": "1f87487e-d119-4038-b494-a163ef57904b",
+                "time_taken": 0.0015,
+                "test": {
+                    "pass": 20,
+                    "fail": 0,
+                    "error": 0
+                },
+                "failed_cases": [],
+                "outcome": "Pass",
+                "evaluation": "Let me evaluate the user's solution against the problem requirements.\n\n## 1. Quick Assessment\nThe solution correctly implements the two-pointer technique for removing duplicates from a sorted array in-place. The logic is sound and produces the correct output for both provided examples.\n\n## 2. Complexity Analysis\n- **Current Time:** O(n) \u2014 single pass through the array with one index (`i`) scanning and another (`j`) tracking unique positions\n- **Target Time:** O(n) \u2014 this is optimal since every element must be examined at least once\n- **Current Space:** O(1) \u2014 only two integer pointers used, no additional data structures\n- **Target Space:** O(1) \u2014 already optimal\n\nThe solution already achieves the optimal complexity bounds.\n\n## 3. Key Issues & Edge Cases\nNo bugs or edge-case failures were found. Tracing through the examples:\n\n- **Example 1:** `nums = [1,1,2]` \u2192 returns 2, first 2 elements become `[1,2]` \u2713\n- **Example 2:** `nums = [0,0,1,1,1,2,2,3,3,4]` \u2192 returns 5, first 5 elements become `[0,1,2,3,4]` \u2713\n- **Single element:** `nums = [5]` \u2192 returns 1 (loop `range(1,1)` is empty) \u2713\n- **All duplicates:** `nums = [1,1,1,1]` \u2192 returns 1, first element stays `[1]` \u2713\n- **Empty array:** returns 0 immediately \u2713\n\nThe single quote I can quote from the code is the core logic:\n```python\nif nums[i] == nums[j]:\n    continue\nelse:\n    j += 1\n    nums[j] = nums[i]\n```\nThis correctly bypasses duplicates and overwrites in-place.\n\n## 4. Optimization & Improvement Strategy\n**No optimization is needed.** The solution is already optimal at O(n) time and O(1) space. The two-pointer pattern used here is the standard optimal approach for this problem \u2014 there's no way to improve the asymptotic complexity further.\n\nThe only possible \"improvement\" would be a micro-optimization like removing the `else` and indenting `j += 1; nums[j] = nums[i]` under the `if` check, but this is a style preference, not a functional improvement.\n\n## 5. Mentorship Hints\nThe user has correctly identified and implemented the two-pointer pattern. The key insight \u2014 using one pointer (`j`) to track the \"write position\" of unique elements and another (`i`) to scan through the array \u2014 is correctly applied. The `j+1` return value correctly accounts for zero-based indexing.\n\nIf the user wants to deepen their understanding, you could ask them to explain why `j+1` is the correct count (because `j` is zero-indexed, so the number of unique elements is `j+1`).\n\n**VERDICT: APPROVED**",
+                "timestamp": "2026-09-18 17:27:40"
+            }
+        ]
     }
 }

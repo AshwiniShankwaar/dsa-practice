@@ -1,4 +1,4 @@
-from utils.LinkedList import ListNode as Node
+from LinkedList import ListNode as Node
 
 
 class Solution:
